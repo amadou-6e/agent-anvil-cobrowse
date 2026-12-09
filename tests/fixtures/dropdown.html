@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>CoBrowse dropdown validation</title>
+<style>body{font:16px system-ui;background:#191c20;color:#ddd;padding:30px}button,select,input{font:inherit;margin:8px;padding:8px;background:#30363d;color:#fff;border:1px solid #73808d}#canvas{transform:scale(.72);transform-origin:top left;width:800px;height:180px;border:1px solid #737d87;padding:20px}#popup{position:absolute;top:210px;left:70px;background:#353b45;padding:12px;border:1px solid #aaa;z-index:5}[role=option]{padding:10px;cursor:pointer}[aria-selected=true]{background:#6740a3}.hidden{opacity:0}</style>
+<h1>Dropdown interaction</h1><p>Generated fixture. No accounts or private files.</p>
+<div id="canvas"><h2>Zoomed graph canvas</h2><button id="combo" role="combobox" aria-expanded="false" aria-controls="popup">Choose skill</button><output id="chosen">None selected</output></div>
+<div id="popup" role="listbox" tabindex="-1" hidden><div role="option" id="one" aria-selected="false" tabindex="-1">Generated skill one</div><div role="option" id="two" aria-selected="false" tabindex="-1">Generated skill two</div><div role="option" aria-disabled="true">Unavailable skill</div></div>
+<label>Native choice <select id="native" aria-label="Native choice"><option value="">Choose</option><option value="one">First</option><option value="two">Second</option><optgroup label="Unavailable" disabled><option value="blocked">Blocked</option></optgroup></select></label><output id="nativeResult">No change</output>
+<label>Resetting choice <select id="reset" aria-label="Resetting choice"><option value="before">Before</option><option value="after">After</option></select></label>
+<select id="duplicate" aria-label="Duplicate values"><option value="a">A</option><option value="same">B</option><option value="same">C</option></select>
+<select id="multiple" multiple aria-label="Multiple"><option value="a">A</option></select>
+<fieldset disabled><select aria-label="Disabled fieldset"><option value="a">A</option></select></fieldset>
+<div aria-hidden="true"><button role="option">Hidden ARIA option</button></div><div inert><button role="option">Inert option</button></div><div class="hidden"><button role="option">Transparent option</button></div>
+<input id="password" type="password"><input id="steal" aria-label="Steals focus"><form id="form"><input aria-label="Submit field" id="submit"><button>Submit</button></form><output id="submitted">Not submitted</output>
+<label>Disabling choice <select aria-label="Disabling choice" id="disabling"><option value="before">Before</option><option value="after">After</option></select></label>
+<label>Replacing choice <select aria-label="Replacing choice" id="replacing"><option value="before">Before</option><option value="after">After</option></select></label><output id="changingResult"></output>
+<div id="decoys"></div>
+<script>
+const combo=document.querySelector('#combo'),popup=document.querySelector('#popup'),options=[...popup.querySelectorAll('[role=option]')].slice(0,2);let current=0;
+function open(){popup.hidden=false;combo.setAttribute('aria-expanded','true');combo.setAttribute('aria-activedescendant',options[current].id)}
+function choose(i){document.querySelector('#chosen').textContent=options[i].textContent;options.forEach((o,n)=>o.setAttribute('aria-selected',String(n===i)));popup.hidden=true;combo.setAttribute('aria-expanded','false')}
+combo.onclick=open;options.forEach((o,i)=>o.onclick=()=>choose(i));combo.onkeydown=e=>{if(e.key==='ArrowDown'){current=(current+1)%2;open();e.preventDefault()}if(e.key==='Enter'){if(popup.hidden)open();else choose(current);e.preventDefault()}if(e.key==='Escape'){popup.hidden=true;combo.setAttribute('aria-expanded','false')}};
+let changes=0;document.querySelector('#native').onchange=e=>document.querySelector('#nativeResult').textContent='Selected '+e.target.value+' trusted='+e.isTrusted+' changes='+ ++changes;
+document.querySelector('#reset').onchange=e=>{e.target.value='before'};
+document.querySelector('#steal').onfocus=()=>document.querySelector('#password').focus();document.querySelector('#form').onsubmit=e=>{e.preventDefault();document.querySelector('#submitted').textContent='Submitted'};
+let changing=0;document.querySelector('#disabling').onchange=e=>{e.target.disabled=true;document.querySelector('#changingResult').textContent='Changes '+ ++changing};document.querySelector('#replacing').onchange=e=>{const replacement=e.target.cloneNode(true);e.target.replaceWith(replacement);document.querySelector('#changingResult').textContent='Changes '+ ++changing};
+for(let i=0;i<150;i++){const b=document.createElement('button');b.textContent='Decoy '+i;document.querySelector('#decoys').append(b)}
+</script>

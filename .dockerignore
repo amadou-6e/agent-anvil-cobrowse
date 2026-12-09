@@ -1,0 +1,7 @@
+﻿*
+!docker/
+!docker/worker.py
+!docker/models.py
+!docker/settings.py
+!docker/gateway.py
+!docker/relay.py

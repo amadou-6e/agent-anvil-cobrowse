@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="CoBrowse design proposal">
+  <diagram name="01 Context and consent" id="01">
+    <mxGraphModel page="1" pageWidth="980" pageHeight="900" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Window context" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcecff;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="85" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge1" value="01" vertex="1" parent="n1" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="CoBrowse session" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcecff;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="245" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge2" value="02" vertex="1" parent="n2" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Browser tab" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcecff;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="405" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge3" value="03" vertex="1" parent="n3" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Page visit" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcecff;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="565" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge4" value="04" vertex="1" parent="n4" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Recent address" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcecff;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="725" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge13" value="13" vertex="1" parent="n13" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="Retention policy" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e9e1f7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="40" y="245" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge16" value="16" vertex="1" parent="n16" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Sharing grant" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e9e1f7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="660" y="405" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge5" value="05" vertex="1" parent="n5" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="Tab spawn" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e9e1f7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="40" y="565" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge12" value="12" vertex="1" parent="n12" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="1 window : 0..n sessions" edge="1" parent="1" source="n1" target="n2" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="many : many participation" edge="1" parent="1" source="n2" target="n3" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1 tab : 0..n visits" edge="1" parent="1" source="n3" target="n4" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="many visits : derived recent entry" edge="1" parent="1" source="n4" target="n13" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="governs" edge="1" parent="1" source="n16" target="n2" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="has" edge="1" parent="1" source="n3" target="n5" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="parent / child" edge="1" parent="1" source="n12" target="n3" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="443" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="heading" value="01 Context and consent" vertex="1" parent="1" style="text;html=0;align=left;whiteSpace=wrap;fontSize=24;fontColor=#23364d;">
+          <mxGeometry x="35" y="12" width="900" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Conceptual records, not Docker/storage locations. Numbers refer to the catalog legend." vertex="1" parent="1" style="text;html=0;align=left;whiteSpace=wrap;fontSize=13;fontColor=#23364d;">
+          <mxGeometry x="35" y="840" width="900" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 Access and evidence" id="02">
+    <mxGraphModel page="1" pageWidth="980" pageHeight="900" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n6" value="Agent run" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff2e7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="40" y="100" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge6" value="06" vertex="1" parent="n6" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Agent connection" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff2e7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="100" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge7" value="07" vertex="1" parent="n7" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="Server endpoint" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff2e7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="660" y="100" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge14" value="14" vertex="1" parent="n14" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Activity event" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d8;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="40" y="350" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge9" value="09" vertex="1" parent="n9" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Access request" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff2e7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="350" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge8" value="08" vertex="1" parent="n8" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Sharing grant" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e9e1f7;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="660" y="350" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge5" value="05" vertex="1" parent="n5" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="Feedback note" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d8;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="40" y="650" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge11" value="11" vertex="1" parent="n11" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="Screen capture" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d8;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="350" y="650" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge10" value="10" vertex="1" parent="n10" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="Login transfer run" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffe4df;strokeColor=#66758a;fontSize=17;fontColor=#1b2838;">
+          <mxGeometry x="660" y="650" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="badge15" value="15" vertex="1" parent="n15" style="ellipse;fillColor=#23364d;strokeColor=none;fontColor=#ffffff;fontSize=12;">
+          <mxGeometry x="198" y="6" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="binds" edge="1" parent="1" source="n6" target="n7" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="serves" edge="1" parent="1" source="n14" target="n7" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1 connection : 0..n requests" edge="1" parent="1" source="n7" target="n8" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="checks" edge="1" parent="1" source="n8" target="n5" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="emits" edge="1" parent="1" source="n8" target="n9" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="0..n related captures" edge="1" parent="1" source="n9" target="n10" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="305" y="388" />
+              <mxPoint x="305" y="550" />
+              <mxPoint x="465" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="references" edge="1" parent="1" source="n11" target="n10" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="uses source grant" edge="1" parent="1" source="n15" target="n5" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#596a7c;fontSize=12;fontColor=#23364d;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" value="02 Access and evidence" vertex="1" parent="1" style="text;html=0;align=left;whiteSpace=wrap;fontSize=24;fontColor=#23364d;">
+          <mxGeometry x="35" y="12" width="900" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Conceptual records, not Docker/storage locations. Numbers refer to the catalog legend." vertex="1" parent="1" style="text;html=0;align=left;whiteSpace=wrap;fontSize=13;fontColor=#23364d;">
+          <mxGeometry x="35" y="840" width="900" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 Numbered legend" id="legend">
+    <mxGraphModel page="1" pageWidth="980" pageHeight="1120">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="legend1" vertex="1" parent="1" value="01  Window context&#10;Context&#10;The VS Code window that owns these integrated tabs." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="25" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" vertex="1" parent="1" value="02  CoBrowse session&#10;Context&#10;One named collaboration episode, distinct from a login or browser profile." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="157" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" vertex="1" parent="1" value="03  Browser tab&#10;Context&#10;A live integrated-browser tab with its own independent access." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="289" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" vertex="1" parent="1" value="04  Page visit&#10;Context&#10;One navigation occurrence; several visits can share the same address." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="421" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend5" vertex="1" parent="1" value="05  Sharing grant&#10;Consent&#10;A permission interval on one tab; mode changes end one interval and start another." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="553" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend6" vertex="1" parent="1" value="06  Agent run&#10;Access&#10;A specific agent execution, not just an agent product name." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="685" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend7" vertex="1" parent="1" value="07  Agent connection&#10;Access&#10;One connection instance between an agent run and a CoBrowse server." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="817" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend8" vertex="1" parent="1" value="08  Access request&#10;Access&#10;An attempted operation and its authorization/delivery result." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="30" y="949" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend9" vertex="1" parent="1" value="09  Activity event&#10;Evidence&#10;A timestamped observation or state transition with explicit gaps and attribution." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="25" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend10" vertex="1" parent="1" value="10  Screen capture&#10;Evidence&#10;A screenshot artifact, separate from the click/request that produced it." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="157" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend11" vertex="1" parent="1" value="11  Feedback note&#10;Evidence&#10;Owner-authored feedback anchored to a selected element and page occurrence." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="289" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend12" vertex="1" parent="1" value="12  Tab spawn&#10;Consent&#10;A verified relationship between parent and child tab occurrences." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="421" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend13" vertex="1" parent="1" value="13  Recent address&#10;Context&#10;A deduplicated shortcut derived from permitted visit metadata." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="553" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend14" vertex="1" parent="1" value="14  Server endpoint&#10;Access&#10;Where a CoBrowse agent bridge connects; not a browser or agent." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="685" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend15" vertex="1" parent="1" value="15  Login transfer run&#10;Operations&#10;A bounded session-data transfer and verification operation, distinct from collaboration history." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="817" width="445" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="legend16" vertex="1" parent="1" value="16  Retention policy&#10;Consent&#10;Versioned rules for retaining metadata and sensitive evidence separately." style="rounded=1;whiteSpace=wrap;html=0;align=left;spacing=12;fontSize=14;fillColor=#f5f7fa;strokeColor=#bac5d3;fontColor=#23364d;">
+          <mxGeometry x="500" y="949" width="445" height="116" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

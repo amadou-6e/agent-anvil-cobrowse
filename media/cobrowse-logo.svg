@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="380 100 780 820" role="img" aria-labelledby="title desc">
+  <title id="title">Logo 26 / moss, clay and a circular brown corner accent</title>
+  <desc id="desc">Two angular interlocking square links. A brown circle colors only the red link's top-right corner. The openings stay transparent.</desc>
+  <defs>
+    <!-- Fixed link geometry: two exact 520 by 520 outer squares, with 100-unit frame widths. -->
+    <path id="green-link" d="M430 350H950V530H850V450H530V770H950V870H430Z"/>
+    <path id="red-link" d="M580 150H1100V670H580V530H680V570H1000V250H680V310H580Z"/>
+    <clipPath id="red-only" clipPathUnits="userSpaceOnUse">
+      <use href="#red-link"/>
+    </clipPath>
+  </defs>
+  <use href="#green-link" fill="#687B50"/>
+  <use href="#red-link" fill="#C76A54"/>
+  <!-- Edit r only to adjust diameter; the red path clips the color mask. -->
+  <circle id="brown-mask" cx="1100" cy="150" r="260" fill="#59443A" clip-path="url(#red-only)"/>
+</svg>

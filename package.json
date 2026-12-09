@@ -1,0 +1,370 @@
+{
+    "license": "MIT",
+    "name": "browser-state-probe",
+    "publisher": "anvil-local",
+    "version": "0.1.0",
+    "engines": {
+        "vscode": "^1.144.0"
+    },
+    "main": "./extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "enabledApiProposals": [
+        "browser"
+    ],
+    "displayName": "CoBrowse",
+    "description": "Share an integrated-browser tab with View, Interact or Session Data access and matching permission colors.",
+    "contributes": {
+        "commands": [
+            {
+                "command": "cobrowse.showWindowId",
+                "title": "CoBrowse: Show window ID"
+            },
+            {
+                "command": "anvilBrowserState.purgeSessions",
+                "title": "CoBrowse: Purge retained sessions"
+            },
+            {
+                "command": "anvilBrowserState.buildVerifier",
+                "title": "CoBrowse: Build trusted Docker verifier"
+            },
+            {
+                "command": "anvilBrowserState.runProbe",
+                "title": "CoBrowse: Run synthetic Docker validation"
+            },
+            {
+                "command": "anvilBrowserState.connectHashnode",
+                "title": "CoBrowse: Connect Hashnode and verify Docker"
+            },
+            {
+                "command": "anvilBrowserState.verifyHashnode",
+                "title": "CoBrowse: Verify Hashnode session in Docker"
+            },
+            {
+                "command": "anvilBrowserState.enableObservation",
+                "title": "CoBrowse: Share current trial tab"
+            },
+            {
+                "command": "anvilBrowserState.disableObservation",
+                "title": "CoBrowse: Stop sharing"
+            },
+            {
+                "command": "anvilBrowserState.shareBrowserTab",
+                "title": "CoBrowse: Share browser tab"
+            },
+            {
+                "command": "anvilBrowserState.sharingSelfTest",
+                "title": "CoBrowse: Run sharing self-test"
+            },
+            {
+                "command": "anvilBrowserState.followActions",
+                "title": "CoBrowse: Recording history"
+            },
+            {
+                "command": "anvilBrowserState.access.view",
+                "title": "View",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.viewChecked",
+                "title": "\u2713 View",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.interact",
+                "title": "View & Interact",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.interactChecked",
+                "title": "\u2713 View & Interact",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.end",
+                "title": "End",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.choose",
+                "title": "CoBrowse: Choose permissions"
+            },
+            {
+                "command": "anvilBrowserState.connect",
+                "title": "CoBrowse: Connect to server"
+            },
+            {
+                "command": "anvilBrowserState.access.sessionData",
+                "title": "View & Interact & Session Data",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.access.sessionDataChecked",
+                "title": "\u2713 View & Interact & Session Data",
+                "category": "CoBrowse"
+            },
+            {
+                "command": "anvilBrowserState.markFeedback",
+                "title": "CoBrowse: Mark feedback"
+            },
+            {
+                "command": "anvilBrowserState.clearFeedback",
+                "title": "CoBrowse: Delete feedback"
+            },
+            {
+                "command": "anvilBrowserState.inheritChildren",
+                "title": "CoBrowse: Toggle child-tab permission inheritance"
+            },
+            {
+                "command": "cobrowse.menu",
+                "title": "CoBrowse: Connect or inspect session",
+                "icon": "$(broadcast)"
+            },
+            {
+                "command": "cobrowse.connectNew",
+                "title": "Connect to new session",
+                "icon": "$(broadcast)"
+            },
+            {
+                "command": "cobrowse.connectExisting",
+                "title": "Connect to existing session",
+                "icon": "$(broadcast)"
+            },
+            {
+                "command": "cobrowse.inspect",
+                "title": "Inspect CoBrowse",
+                "icon": "$(broadcast)"
+            },
+            {
+                "command": "cobrowse.browser.open",
+                "title": "Open browser",
+                "icon": "$(go-to-file)"
+            },
+            {
+                "command": "cobrowse.openBrowser",
+                "title": "CoBrowse: Open integrated browser",
+                "icon": "$(browser)"
+            },
+            {
+                "command": "cobrowse.newSession",
+                "title": "CoBrowse: New session",
+                "icon": "$(add)"
+            },
+            {
+                "command": "cobrowse.openSettings",
+                "title": "CoBrowse: Open settings",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "cobrowse.collapseSessions",
+                "title": "CoBrowse: Collapse categories",
+                "icon": "$(collapse-all)"
+            },
+            {
+                "command": "cobrowse.generalSettings",
+                "title": "CoBrowse: General settings",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "cobrowse.browser.close",
+                "title": "Close browser",
+                "icon": "$(close)"
+            },
+            {
+                "command": "cobrowse.browser.reload",
+                "title": "Reload browser",
+                "icon": "$(refresh)"
+            }
+        ],
+        "configuration": {
+            "title": "CoBrowse",
+            "properties": {
+                "cobrowse.serverAddresses": {
+                    "scope": "machine",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "http://127.0.0.1:43127"
+                    ],
+                    "description": "CoBrowse server base addresses offered by Connect CoBrowse. Use HTTPS for non-loopback servers."
+                },
+                "cobrowse.nodePath": {
+                    "scope": "machine",
+                    "type": "string",
+                    "default": "node",
+                    "description": "Standalone Node executable (version 22 or later) for the CoBrowse terminal."
+                }
+            }
+        },
+        "submenus": [
+            {
+                "id": "cobrowse.access",
+                "label": "CoBrowse access",
+                "icon": {
+                    "light": "media/cobrowse-logo.svg",
+                    "dark": "media/cobrowse-logo.svg"
+                }
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "group": "navigation@9",
+                    "when": "activeEditor == workbench.editor.browser",
+                    "submenu": "cobrowse.access"
+                }
+            ],
+            "cobrowse.access": [
+                {
+                    "command": "cobrowse.connectNew",
+                    "when": "!cobrowse.sessionConnected",
+                    "group": "0_session@1"
+                },
+                {
+                    "command": "cobrowse.connectExisting",
+                    "when": "!cobrowse.sessionConnected",
+                    "group": "0_session@2"
+                },
+                {
+                    "command": "cobrowse.inspect",
+                    "when": "cobrowse.sessionConnected",
+                    "group": "0_session@1"
+                },
+                {
+                    "group": "1_access@1",
+                    "command": "anvilBrowserState.access.view",
+                    "when": "cobrowse.accessMode != read_only"
+                },
+                {
+                    "group": "1_access@1",
+                    "command": "anvilBrowserState.access.viewChecked",
+                    "when": "cobrowse.accessMode == read_only"
+                },
+                {
+                    "group": "1_access@2",
+                    "command": "anvilBrowserState.access.interact",
+                    "when": "cobrowse.accessMode != interact"
+                },
+                {
+                    "group": "1_access@2",
+                    "command": "anvilBrowserState.access.interactChecked",
+                    "when": "cobrowse.accessMode == interact"
+                },
+                {
+                    "group": "1_access@3",
+                    "command": "anvilBrowserState.access.sessionData",
+                    "when": "cobrowse.accessMode != session_data"
+                },
+                {
+                    "group": "1_access@3",
+                    "command": "anvilBrowserState.access.sessionDataChecked",
+                    "when": "cobrowse.accessMode == session_data"
+                },
+                {
+                    "command": "anvilBrowserState.inheritChildren",
+                    "group": "1_inheritance@1",
+                    "when": "cobrowse.accessMode != none"
+                },
+                {
+                    "group": "2_end@1",
+                    "command": "anvilBrowserState.access.end"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "cobrowse.browser.open",
+                    "when": "view == cobrowse.sessions && viewItem == cobrowse.browser",
+                    "group": "inline"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "cobrowse.newSession",
+                    "when": "view == cobrowse.sessions",
+                    "group": "navigation@0"
+                },
+                {
+                    "command": "cobrowse.openBrowser",
+                    "when": "view == cobrowse.sessions",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "cobrowse.collapseSessions",
+                    "when": "view == cobrowse.sessions",
+                    "group": "navigation@2"
+                }
+            ],
+            "webview/context": [
+                {
+                    "command": "cobrowse.browser.close",
+                    "when": "webviewId == cobrowse.sessions && webviewSection == browser",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "cobrowse.browser.reload",
+                    "when": "webviewId == cobrowse.sessions && webviewSection == browser",
+                    "group": "navigation@2"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "anvilBrowserState.markFeedback",
+                "key": "alt+shift+m",
+                "when": "activeEditor == workbench.editor.browser"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "cobrowse",
+                    "title": "CoBrowse",
+                    "icon": "media/cobrowse-line.svg"
+                }
+            ]
+        },
+        "views": {
+            "cobrowse": [
+                {
+                    "id": "cobrowse.setup",
+                    "name": "Connect browser",
+                    "type": "webview",
+                    "when": "cobrowse.setup"
+                },
+                {
+                    "id": "cobrowse.sessions",
+                    "name": "Sessions",
+                    "type": "webview"
+                },
+                {
+                    "id": "cobrowse.settings",
+                    "name": "Settings",
+                    "visibility": "collapsed"
+                }
+            ]
+        },
+        "viewsWelcome": [
+            {
+                "view": "cobrowse.sessions",
+                "when": "!cobrowse.hasBrowsers && !cobrowse.hasSessions",
+                "contents": "Start a session, then connect browser tabs whenever you need them.\n[New session](command:cobrowse.newSession)\n[Open integrated browser](command:cobrowse.openBrowser)\nOpening a browser or creating a session grants no agent access."
+            }
+        ],
+        "icons": {
+            "cobrowse-link": {
+                "description": "CoBrowse interlocking square links, line-art variant.",
+                "default": {
+                    "fontPath": "./media/cobrowse-icons.woff",
+                    "fontCharacter": "\\E001"
+                }
+            }
+        }
+    },
+    "dependencies": {
+        "pngjs": "7.0.0",
+        "proper-lockfile": "4.1.2"
+    }
+}
