@@ -43,7 +43,7 @@ function fixture({ fullAccess = true, transfer } = {}) {
   };
   const context = { globalStorageUri: { fsPath: root }, subscriptions: [] };
   const module = { exports: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../extension.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/extension.js'), 'utf8'), {
     exports: module.exports, module, process: { env: {} },
     require(name) {
       if (name === 'vscode') return vscode;
@@ -53,7 +53,7 @@ function fixture({ fullAccess = true, transfer } = {}) {
       if (name === './connection-ui') return { createConnectionUI: () => ({ connect() {} }) };
       if (name === './lifecycle') return { initialize: () => ({ dispose() {} }) };
       if (name === './hashnode-login') return { watchHashnodeLogin: (_, fn) => { detected = fn; return { dispose() {} }; } };
-      return require(name.startsWith('.') ? path.join(__dirname, '..', name) : name);
+      return require(name.startsWith('.') ? path.join(__dirname, '..', 'src', name) : name);
     }, URL, AbortController,
   });
   module.exports.activate(context);

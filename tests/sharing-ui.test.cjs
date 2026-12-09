@@ -1,7 +1,7 @@
 /** Supporting prompt-choice checks; native dialog/user acceptance is separately required. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { chooseAccess } = require('../sharing-ui');
+const { chooseAccess } = require('../src/sharing-ui');
 
 test('the permission picker offers three capabilities and End; cancellation grants nothing', async () => {
   for (const [choice, expected] of [[0, 'read_only'], [1, 'interact'], [2, 'session_data'], [3, 'none'], [-1, undefined]]) {

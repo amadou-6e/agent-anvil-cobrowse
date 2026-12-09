@@ -1,9 +1,9 @@
 /** Interaction authorization, bounded dispatch, cleanup and receipt semantics. */
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {SharedBrowser}=require('../browser');
-const {controlAction}=require('../page');
-const {capabilities}=require('../permissions');
+const {SharedBrowser}=require('../src/browser');
+const {controlAction}=require('../src/page');
+const {capabilities}=require('../src/permissions');
 const snapshot='01234567-0123-0123-0123-012345678901',ref=snapshot+':0';
 function browser(mode='interact') {
   const calls=[];

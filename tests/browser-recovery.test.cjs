@@ -1,8 +1,8 @@
 /** Grant scope must survive load gaps without permitting operations on other sites. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { SharedBrowser } = require('../browser');
-const { safeError, retryable } = require('../errors');
+const { SharedBrowser } = require('../src/browser');
+const { safeError, retryable } = require('../src/errors');
 
 test('status exposes live visibility and advisory screenshot availability without activating the page', async () => {
   const browser = new SharedBrowser({ url: 'https://example.org/' }, 'read_only', () => {});
@@ -250,7 +250,7 @@ test('lost evaluation context is retryable and clears the cached context', async
 });
 
 test('protocol error codes distinguish missing methods from missing targets', async () => {
-  const { protocol } = require('../cdp');
+  const { protocol } = require('../src/cdp');
   let listener;
   const connection = protocol({
     onDidReceiveMessage(callback) { listener = callback; return { dispose() {} }; },

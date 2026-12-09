@@ -1,7 +1,7 @@
 /** Exercise explicit sidebar consent and cancellation without opening account browsers. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { createWorkspaceUI } = require('../workspace-ui');
+const { createWorkspaceUI } = require('../src/workspace-ui');
 const { loadTab } = require('./fixtures/load-tab.cjs');
 
 /** Minimal native-host fixture; no HTTP/CDP or grant starts unless the test confirms. */
@@ -235,7 +235,7 @@ test('a tree-reveal failure does not misreport successful session consent as a f
 test('a genuinely empty host exposes welcome content instead of a barren empty category', async () => {
   const f=fixture({empty:true});try {
     assert.deepEqual(f.treeProvider.getChildren(),[]);
-    const {renderSessions}=require('../sessions-view');
+    const {renderSessions}=require('../src/sessions-view');
     const welcome=renderSessions(f.treeProvider.getChildren());
     assert.match(welcome,/Create a session, then connect browser tabs whenever you need them\./);assert.doesNotMatch(welcome,/data-command="(?:open-browser|new-session)"/);
     f.vscode.window.showInputBox=async options=>{assert.ok(options.validateInput('https://user:password@example.org'));return 'https://example.org';};
@@ -341,7 +341,7 @@ test('settings are separate native entries and session/browser icons are distinc
   const branch=f.treeProvider.getChildren().find(n=>n.session===session&&n.category==='browsers');
   const browser=branch.children()[0];
   assert.equal(f.treeProvider.getParent(browser).category,'browsers');
-  const {renderSessions}=require('../sessions-view');
+  const {renderSessions}=require('../src/sessions-view');
   const rendered=renderSessions(f.treeProvider.getChildren(),browser.id);
   assert.match(rendered,/class="heading/);
   assert.match(rendered,/class="record selected/);
@@ -395,7 +395,7 @@ test('a tab registered after its active notification still becomes the selected 
 });
 
 test('flush sidebar rendering escapes page labels and keeps headings free of disclosure slots',()=>{
- const {renderSessions}=require('../sessions-view');
+ const {renderSessions}=require('../src/sessions-view');
  const session={id:'session'};
  const heading={id:'session',label:'<img src=x onerror=alert(1)>',session};
  const category={id:'session:browsers',label:'Browser tabs',description:'1',session,category:'browsers',children:()=>[{id:'record',label:'<script>bad()</script>'}]};
@@ -498,12 +498,12 @@ test('Reload acts on the same browser without creating a tab or changing its gra
 });
 
 test('session headings expose no pencil rename action',()=>{
- const {renderSessions}=require('../sessions-view');const session={id:'session'};
+ const {renderSessions}=require('../src/sessions-view');const session={id:'session'};
  const html=renderSessions([{id:'session',label:'My session',session}]);assert.ok(!html.includes('begin-rename'));assert.ok(html.includes('class="heading'));
 });
 
 test('closed participating browsers disappear from browser rows while retained feedback remains accessible',async()=>{
- const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{SessionStore}=require('../session-store');
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{SessionStore}=require('../src/session-store');
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'cobrowse-closed-ui-')),f=fixture({store:new SessionStore(directory,crypto.randomBytes(32))});
  try{
  const session=f.ui.state.create('History'),record=f.ui.state.track(f.tab);f.ui.state.attach(session,record);
@@ -521,7 +521,7 @@ test('sidebar browser context resolves live identity, closes only that tab, and 
  const f=fixture();try{const session=f.ui.state.create('Close'),record=f.ui.state.track(f.tab);f.ui.state.attach(session,record);let closes=0;
  f.tab.close=async()=>{closes++;f.vscode.window.browserTabs=[];f.vscode.window.activeBrowserTab=undefined;};
  await f.commands.get('cobrowse.browser.close')({browserRecordId:'forged'});assert.equal(closes,0);
- const {renderSessions}=require('../sessions-view'),html=renderSessions(f.ui.sessionProvider.getChildren());assert.ok(html.includes('data-vscode-context'));assert.ok(html.includes('browserRecordId'));
+ const {renderSessions}=require('../src/sessions-view'),html=renderSessions(f.ui.sessionProvider.getChildren());assert.ok(html.includes('data-vscode-context'));assert.ok(html.includes('browserRecordId'));
  await f.commands.get('cobrowse.browser.close')({browserRecordId:record.id});assert.equal(closes,1);assert.equal(f.ui.rows(session,'browsers').length,0);
  }finally{f.dispose();}
 });

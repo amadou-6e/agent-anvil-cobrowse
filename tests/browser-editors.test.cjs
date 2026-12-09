@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');
-const {createBrowserEditors}=require('../browser-editors');
+const {createBrowserEditors}=require('../src/browser-editors');
 function fixture(){const a={title:'Initial'},b={title:'Other'},na={label:'Initial'},nb={label:'Other'},group={tabs:[na,nb],activeTab:nb};
  const window={browserTabs:[a,b],activeBrowserTab:b,tabGroups:{all:[group],activeTabGroup:group}},bindings=new Map();
  return {a,b,na,nb,group,window,bindings,editors:createBrowserEditors(window,bindings)};}

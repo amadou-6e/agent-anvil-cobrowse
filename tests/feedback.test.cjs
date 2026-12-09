@@ -1,9 +1,9 @@
 /** Owner-only feedback creation, retention and cancellation regressions. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { FeedbackHistory } = require('../feedback');
-const { SharedBrowser } = require('../browser');
-const { capabilities } = require('../permissions');
+const { FeedbackHistory } = require('../src/feedback');
+const { SharedBrowser } = require('../src/browser');
+const { capabilities } = require('../src/permissions');
 
 test('feedback reads are incremental, bounded, non-acknowledging and available in View', () => {
   const history = new FeedbackHistory();

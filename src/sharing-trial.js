@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const { startTestClient } = require('./mcp/test-client.cjs');
+const { startTestClient } = require('../mcp/test-client.cjs');
 const { protocol } = require('./cdp');
 
 /** Inspect or navigate only the self-test's owned tab, outside the public tool surface. */
@@ -343,7 +343,7 @@ async function runSharingTrial(context, sharing) {
     await sharing.shareSynthetic(tab, 'interact');
     report.status = 'mechanism_verified_not_owner_accepted';
     report.phase = 'complete';
-    report.sourceHashes = Object.fromEntries(['extension.js', 'hashnode-login.js', 'permissions.js', 'state.js', 'service.js', 'observation.js', 'browser.js', 'follow.js', 'errors.js', 'page.js', 'sharing-ui.js', 'sharing-trial.js', 'discovery.js', 'mcp/server.mjs', 'mcp/client.mjs', 'mcp/models.mjs', 'mcp/local-server.mjs'].map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, file))).digest('hex')]));
+    report.sourceHashes = Object.fromEntries(['extension.js', 'hashnode-login.js', 'permissions.js', 'state.js', 'service.js', 'observation.js', 'browser.js', 'follow.js', 'errors.js', 'page.js', 'sharing-ui.js', 'sharing-trial.js', 'discovery.js', 'mcp/server.mjs', 'mcp/client.mjs', 'mcp/models.mjs', 'mcp/local-server.mjs'].map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(context.extensionPath, file.startsWith('mcp/') ? file : 'src/' + file))).digest('hex')]));
     vscode.window.showInformationMessage('CoBrowse sharing checks passed. Inspect the permission-colored frame and choose End to stop sharing. Owner acceptance is still required.');
   } catch (error) {
     report.status = 'failed';

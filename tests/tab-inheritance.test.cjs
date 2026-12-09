@@ -1,6 +1,6 @@
 /** Consent and verified-opener regression checks without website account data. */
 const test=require('node:test');const assert=require('node:assert/strict');
-const {createTabInheritance}=require('../tab-inheritance');
+const {createTabInheritance}=require('../src/tab-inheritance');
 test('owner lineage notification follows successful verified-opener inheritance only',async()=>{
  const parent={url:'https://parent.test'},child={url:'https://child.test'},grants=new Map([[parent,{mode:'read_only'}]]),seen=[];
  const policy=createTabInheritance({browserTabs:[parent,child]},tab=>grants.get(tab),async(tab)=>{grants.set(tab,{mode:'read_only'});},async tab=>tab===parent?{targetId:'p'}:{targetId:'c',openerId:'p'},(...args)=>seen.push(args));
@@ -70,7 +70,7 @@ test('loaded unrelated pages are not repeatedly inspected after missing opener',
 });
 
 test('duplicate restored source tabs use exact active identity and reject inactive ambiguity',()=>{
- const {selectInheritanceSource}=require('../tab-inheritance');const first={},second={},other={};
+ const {selectInheritanceSource}=require('../src/tab-inheritance');const first={},second={},other={};
  assert.equal(selectInheritanceSource([first,second],second),second);
  assert.equal(selectInheritanceSource([first,second],other),undefined);
  assert.equal(selectInheritanceSource([first],other),first);

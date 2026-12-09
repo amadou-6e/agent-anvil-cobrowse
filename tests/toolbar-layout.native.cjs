@@ -1,8 +1,8 @@
 /** Real VS Code browser regressions for the toolbar's viewport reservation. */
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const { SharedBrowser } = require('../browser');
-const { protocol } = require('../cdp');
+const { SharedBrowser } = require('../src/browser');
+const { protocol } = require('../src/cdp');
 
 /** Run generated localhost-only layout cases inside an API-enabled VS Code host. */
 async function runToolbarLayoutTrials(vscode, onCapture) {

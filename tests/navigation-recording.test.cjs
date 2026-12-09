@@ -1,7 +1,7 @@
 /** Verify autonomous navigation capture without relying on a preceding click. */
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {SharedBrowser}=require('../browser');
+const {SharedBrowser}=require('../src/browser');
 test('navigation recording coalesces redirect events and captures the resulting page',async()=>{
  const browser=new SharedBrowser({url:'https://example.org'},'read_only',()=>{});
  let captures=0;browser.captureViewport=async()=>{captures++;return {mimeType:'image/png',data:'YQ=='};};

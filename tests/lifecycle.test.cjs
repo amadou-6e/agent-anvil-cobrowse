@@ -5,8 +5,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { beginRun, recover, purgeSessions, records } = require('../lifecycle');
-const { RUN_LEASE_MS } = require('../lifecycle-policy');
+const { beginRun, recover, purgeSessions, records } = require('../src/lifecycle');
+const { RUN_LEASE_MS } = require('../src/lifecycle-policy');
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cobrowse-owned-'));

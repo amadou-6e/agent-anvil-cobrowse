@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { startWindowBridge, registerWindowBridge } from '../window-bridge.js';
+import { startWindowBridge, registerWindowBridge } from '../src/window-bridge.js';
 import { createWindowClient } from '../mcp/window-client.mjs';
 import { createClient, requestFile } from '../mcp/client.mjs';
-import { WorkspaceState } from '../workspace-state.js';
-import { createAgentOpening } from '../agent-opening.js';
-import { createNativeOpenings } from '../native-openings.js';
+import { WorkspaceState } from '../src/workspace-state.js';
+import { createAgentOpening } from '../src/agent-opening.js';
+import { createNativeOpenings } from '../src/native-openings.js';
 
 test('shared opening queue serializes owner and MCP preflight and never replaces an unfocusable existing tab',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'cobrowse-owned-opening-')),directory=path.join(root,'registry');

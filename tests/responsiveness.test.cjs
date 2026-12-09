@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {createResponsiveness}=require('../responsiveness');
+const {createResponsiveness}=require('../src/responsiveness');
 test('timings retain bounded metadata only and callers cannot mutate retained samples',()=>{
  const probe=createResponsiveness();try{
   probe.record('https://private.example/?token=secret',500);

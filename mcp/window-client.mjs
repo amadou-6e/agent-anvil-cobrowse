@@ -1,8 +1,8 @@
 /** Explicit window selection, independent of grants and shared-browser discovery. */
 import path from 'node:path';
-import discovery from '../discovery.js';
+import discovery from '../src/discovery.js';
 import { requestFile } from './client.mjs';
-import bridge from '../window-bridge.js';
+import bridge from '../src/window-bridge.js';
 
 /** Bind calls to a configured window or require an explicit window ID per opening. */
 export function createWindowClient({ directory, windowId } = {}) {

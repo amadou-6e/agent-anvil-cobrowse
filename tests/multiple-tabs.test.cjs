@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createSharingUI } = require('../sharing-ui');
-const { startObservation } = require('../observation');
+const { createSharingUI } = require('../src/sharing-ui');
+const { startObservation } = require('../src/observation');
 
 /** Provide editor events and grant history so stale callbacks can be exercised. */
 function fixture(progress=async()=>({dispose(){}})) {

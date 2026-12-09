@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {createWebviewUpdates}=require('../webview-updates');
+const {createWebviewUpdates}=require('../src/webview-updates');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('readiness replays the latest snapshot; false/rejected posts retry without changing the model',async()=>{
  const sent=[];let outcome=false;

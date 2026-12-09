@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { startObservation } from '../observation.js';
+import { startObservation } from '../src/observation.js';
 import { createClient } from '../mcp/client.mjs';
 import { startLocalServer } from '../mcp/local-server.mjs';
 

@@ -8,11 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js';
 import { StdioClientTransport } from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js';
-import { startWindowBridge } from '../window-bridge.js';
-import { startObservation } from '../observation.js';
-import { WorkspaceState } from '../workspace-state.js';
-import { createAgentOpening } from '../agent-opening.js';
-import { createBrowserRequests } from '../browser-requests.js';
+import { startWindowBridge } from '../src/window-bridge.js';
+import { startObservation } from '../src/observation.js';
+import { WorkspaceState } from '../src/workspace-state.js';
+import { createAgentOpening } from '../src/agent-opening.js';
+import { createBrowserRequests } from '../src/browser-requests.js';
 
 /** Parse text-only protocol responses, asserting tool errors at the call site. */
 function payload(result) { return JSON.parse(result.content[0].text); }

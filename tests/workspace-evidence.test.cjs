@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const net = require('node:net');
-const { startObservation } = require('../observation');
+const { startObservation } = require('../src/observation');
 
 test('owner inspection excludes request arguments/secrets, preserves unknown identity and dies with the grant', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cobrowse-owner-evidence-'));

@@ -1,9 +1,9 @@
 /** Membership restoration never manufactures a sharing grant or matches a URL. */
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
-const {WorkspaceState}=require('../workspace-state');
-const {SessionStore}=require('../session-store');
-const {createBrowserMembership}=require('../browser-membership');
+const {WorkspaceState}=require('../src/workspace-state');
+const {SessionStore}=require('../src/session-store');
+const {createBrowserMembership}=require('../src/browser-membership');
 const settle=async()=>{for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));};
 function fixture(){
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'cobrowse-membership-')),store=new SessionStore(directory,crypto.randomBytes(32)),states=[],memberships=[];

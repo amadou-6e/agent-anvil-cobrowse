@@ -1,7 +1,7 @@
 /** Address selection and terminal lifecycle must never alter browser permissions. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createConnectionUI, serverAddress } = require('../connection-ui');
+const { createConnectionUI, serverAddress } = require('../src/connection-ui');
 
 function fixture() {
   const terminals = [];

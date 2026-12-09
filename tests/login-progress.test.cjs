@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { loginProgress, pageSnapshot, actionTarget } = require('../page');
+const { loginProgress, pageSnapshot, actionTarget } = require('../src/page');
 
 function fixture() {
   const roots = [];
