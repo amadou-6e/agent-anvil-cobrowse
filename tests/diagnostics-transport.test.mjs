@@ -7,10 +7,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Client} from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js';
 import {StdioClientTransport} from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js';
-import {startWindowBridge} from '../window-bridge.js';
+import {startWindowBridge} from '../src/window-bridge.js';
 import {createWindowClient} from '../mcp/window-client.mjs';
 import {requestFile} from '../mcp/client.mjs';
-import {createBrowserDiagnostics} from '../browser-diagnostics.js';
+import {createBrowserDiagnostics} from '../src/browser-diagnostics.js';
 import {loadTab} from './fixtures/load-tab.cjs';
 
 test('passive diagnostics are authenticated, available unshared and independent of an unsettled open',async()=>{

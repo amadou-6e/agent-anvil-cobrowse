@@ -6,13 +6,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
-const { workerResult } = require('../worker-result');
-const { trustedImage, sourceHash, imageKey } = require('../verifier-image');
+const { workerResult } = require('../src/worker-result');
+const { trustedImage, sourceHash, imageKey } = require('../src/verifier-image');
 
 function runtimeFixture(overrides = {}, endpoint = 'npipe:////./pipe/dockerDesktopLinuxEngine') {
   const calls = [];
   const module = { exports: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../docker-runtime.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/docker-runtime.js'), 'utf8'), {
     module, setTimeout, clearTimeout,
     process: { platform: 'win32', env: { PATH: 'C:\\trusted', DOCKER_CONTEXT: 'desktop-linux', DOCKER_CONFIG: 'C:\\untrusted', DOCKER_TLS_VERIFY: '1', BUILDX_BUILDER: 'remote', BUILDKIT_HOST: 'tcp://remote', ...overrides } },
     require(name) {
@@ -96,7 +96,7 @@ test('builder selection is explicit and a missing local result is never enrolled
     calls.push(args);
     return args[0] === 'build' ? { code: 0, stdout: imageId } : { code: local ? 0 : 1, stdout: JSON.stringify([{ Id: imageId }]) };
   } };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../verifier-image.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/verifier-image.js'), 'utf8'), {
     module, require(name) { return name === './docker-runtime' ? { createDockerRuntime: async () => runtime } : require(name); },
   });
   const context = { extensionPath: path.join(__dirname, '..'), secrets: { store: async (...args) => stored.push(args) } };

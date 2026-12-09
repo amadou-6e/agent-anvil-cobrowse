@@ -1,9 +1,9 @@
 /** Load-only diagnostics must stay bounded and never inspect ordinary page content. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { inspectLoad } = require('../load-status');
-const { navigationError, safeError, networkFailure } = require('../errors');
-const { SharedBrowser } = require('../browser');
+const { inspectLoad } = require('../src/load-status');
+const { navigationError, safeError, networkFailure } = require('../src/errors');
+const { SharedBrowser } = require('../src/browser');
 const { loadTab } = require('./fixtures/load-tab.cjs');
 
 test('reload waits for a replacement document instead of retaining the old error or reporting stale complete', async () => {

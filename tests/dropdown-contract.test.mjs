@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import net from 'node:net';
 import {parseArguments,operations} from '../mcp/models.mjs';
-import {startObservation} from '../observation.js';
+import {startObservation} from '../src/observation.js';
 const send=(config,operation,args)=>new Promise((resolve,reject)=>{const s=net.createConnection(config.pipe);let text='';s.setEncoding('utf8');s.on('connect',()=>s.write(JSON.stringify({token:config.token,operation,args})+'\n'));s.on('data',c=>text+=c);s.on('end',()=>resolve(JSON.parse(text)));s.on('error',reject);});
 test('MCP and REST share strict bounded schemas and actionable dropdown guidance',()=>{
  assert.deepEqual(parseArguments('press',{ref:'ref',key:'Enter'}),{ref:'ref',key:'Enter'});

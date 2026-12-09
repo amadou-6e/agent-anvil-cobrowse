@@ -6,7 +6,7 @@
     "engines": {
         "vscode": "^1.144.0"
     },
-    "main": "./extension.js",
+    "main": "./src/extension.js",
     "activationEvents": [
         "onStartupFinished"
     ],

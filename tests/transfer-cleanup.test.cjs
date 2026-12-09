@@ -16,7 +16,7 @@ async function fixture(t, { authenticated = true, denials = 0, cleanup = false, 
   const secrets = new Map();
   const context = { globalStorageUri: { fsPath: root }, extensionPath: path.join(__dirname, '..'), subscriptions: [], secrets: { get: async key => secrets.get(key), store: async (key, value) => secrets.set(key, value) } };
   const module = { exports: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../service.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/service.js'), 'utf8'), {
     module, Buffer, URL, AbortController, AbortSignal,
     setTimeout(callback) { deadline = callback; return { unref() {} }; }, clearTimeout() {},
     require(name) {
@@ -29,7 +29,7 @@ async function fixture(t, { authenticated = true, denials = 0, cleanup = false, 
       if (name === './verifier-image') return { trustedImage: async () => 'sha256:' + 'a'.repeat(64) };
       if (name === './egress') return { startEgress: async () => ({ workerArgs: ['--network', 'none'], denials: async () => denials }) };
       if (name === './lifecycle') return { beginRun: () => ({ labels: [], add() {}, finish: async () => { finishes++; return cleanup; } }) };
-      return require(name.startsWith('.') ? path.join(__dirname, '..', name) : name);
+      return require(name.startsWith('.') ? path.join(__dirname, '..', 'src', name) : name);
     },
   });
   const report = await module.exports.verifyTransfer(context, tab, { kind: 'hashnode' });

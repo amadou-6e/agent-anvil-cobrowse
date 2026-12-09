@@ -7,8 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js';
 import { StdioClientTransport } from '../mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js';
-import { startObservation } from '../observation.js';
-import attributionModule from '../agent-attribution.js';
+import { startObservation } from '../src/observation.js';
+import attributionModule from '../src/agent-attribution.js';
 import { requestFile } from '../mcp/client.mjs';
 const { attribution, agentLabel, createAttribution } = attributionModule;
 

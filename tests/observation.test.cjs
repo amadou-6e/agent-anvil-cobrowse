@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const net = require('node:net');
-const { startObservation } = require('../observation');
+const { startObservation } = require('../src/observation');
 
 /** Send one bounded request to the live local pipe and decode its response. */
 function send(config, operation, token = config.token, args = {}) {

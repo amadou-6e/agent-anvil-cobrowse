@@ -1,6 +1,6 @@
 /** Inline rename completion should match Explorer: commit outside, cancel with Escape. */
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
-const {sessionEntry}=require('../session-entry');
+const {sessionEntry}=require('../src/session-entry');
 function fixture(kind='session') {
  const handlers=new Map(),windowHandlers=new Map(),messages=[];
  const field=()=>({listeners:{},value:'',textContent:'',hidden:true,style:{},setAttribute(){},removeAttribute(){},focus(){},select(){},scrollIntoView(){},addEventListener(type,fn){this.listeners[type]=fn;}});

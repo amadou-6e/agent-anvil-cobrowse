@@ -1,6 +1,6 @@
 /** Creation callbacks, confirmed removal, bounded cleanup and cross-entry-point ordering. */
 const {test}=require('node:test');const assert=require('node:assert/strict');
-const {createNativeOpenings}=require('../native-openings');
+const {createNativeOpenings}=require('../src/native-openings');
 function fixture(){
  let time=0,next=0;const timers=new Map(),first={},tabs=[first],bound=new Set([first]),protectedTabs=new Set(),closes=[],reveals=[],warnings=[];
  const coordinator=createNativeOpenings({listed:tab=>tabs.includes(tab),eligible:tab=>!protectedTabs.has(tab),

@@ -18,21 +18,21 @@ function fixture() {
   } };
   const module = { exports: {} };
   const context = { subscriptions: [] };
-  const source = fs.readFileSync(path.join(__dirname, '../service.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../src/service.js'), 'utf8');
   vm.runInNewContext(source + '\nmodule.exports.complete = complete;', {
     module, Buffer, URL, setTimeout: () => ({ unref() {} }),
     require(name) {
       if (name === 'vscode') return { window };
       if (name === './state') return {};
       if (name === './cdp') return { protocol: () => connection };
-      if (name === './completion') return require('../completion');
+      if (name === './completion') return require('../src/completion');
       if (name === './docker-runtime') return {};
       if (name === './verifier-image') return {};
       if (name === './worker-result') return {};
       if (name === './lifecycle') return {};
       if (name === './egress') return {};
       if (name === 'node:http') return { createServer: () => ({ listen(port, host, callback) { callback(); }, address: () => ({ port: 1234 }), close() {} }) };
-      return require(name.startsWith('.') ? path.join(__dirname, '..', name) : name);
+      return require(name.startsWith('.') ? path.join(__dirname, '..', 'src', name) : name);
     },
   });
   return { tab, window, calls, context, complete: module.exports.complete };

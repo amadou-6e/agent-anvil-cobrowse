@@ -2,9 +2,9 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { WorkspaceState } = require('../workspace-state');
-const { createAgentOpening } = require('../agent-opening');
-const { settingsHtml, settingsForm, createGeneralSettings } = require('../general-settings');
+const { WorkspaceState } = require('../src/workspace-state');
+const { createAgentOpening } = require('../src/agent-opening');
+const { settingsHtml, settingsForm, createGeneralSettings } = require('../src/general-settings');
 const { loadTab } = require('./fixtures/load-tab.cjs');
 
 test('interactive policy can reload a failed exact tab before retrying automatic attachment',async()=>{

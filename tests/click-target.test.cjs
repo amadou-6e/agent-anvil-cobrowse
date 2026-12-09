@@ -1,6 +1,6 @@
 /** Verify trusted target matching without granting or reading application state. */
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
-const {actionTarget,finishClick}=require('../page');
+const {actionTarget,finishClick}=require('../src/page');
 function fixture(guardInput=true){
  const listeners=new Map();let timeout;
  const element={isConnected:true,disabled:false,readOnly:false,getClientRects:()=>[{}],closest:()=>null,scrollIntoView(){},getBoundingClientRect:()=>({x:10,y:20,width:100,height:60}),contains:node=>node?.parent===element};
@@ -25,7 +25,7 @@ test('missing delivery and guard expiry are explicit, and cleanup removes all ca
  const f=fixture();assert.equal(f.run(finishClick).state,'not_observed');const g=fixture();g.expire();assert.equal(g.listeners.size,0);assert.equal(g.run(finishClick).state,'unavailable');
 });
 
-const {SharedBrowser}=require('../browser');
+const {SharedBrowser}=require('../src/browser');
 test('preparation follows hover layout to the new point before pressing',async()=>{
  const points=[{x:50,y:100},{x:50,y:260},{x:50,y:260},{x:50,y:260},{x:50,y:260}],moves=[],arming=[];
  const browser={origin:'https://example.org',evaluate:async(helper,args)=>{arming.push(args[3]);return points.shift();},send:async(method,params)=>{assert.equal(method,'Input.dispatchMouseEvent');assert.equal(params.type,'mouseMoved');moves.push(params.y);}};

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import os from 'node:os';
-import { serverAddress } from '../connection-ui.js';
+import { serverAddress } from '../src/connection-ui.js';
 
 const address = serverAddress(process.argv[2]);
 const token = process.env.COBROWSE_API_TOKEN;

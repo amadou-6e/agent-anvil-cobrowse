@@ -1,32 +1,28 @@
+<img src="media/cobrowse-logo.png" alt="" width="90" align="right">
+
 # CoBrowse
 
 CoBrowse is now maintained in this standalone repository. The public source was
 extracted from Agent Anvil revision `3fceb9c0b6b1e70b05a4f78952973bc4fd0d94cd`. Historical screenshots and raw
 validation records remain in the original repository.
 
-## Passive diagnostics
+CoBrowse lets you and an agent work in the same integrated VS Code browser. Open a tab, choose what to share, and use your MCP client to inspect the page or interact with it.
 
-Agents can inspect bounded, metadata-only lifecycle and load-stage evidence without sharing a tab using `cobrowse_window_diagnostics`. See [diagnostics](docs/diagnostics.md). No page probes or repair actions are performed.
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/amadou-6e/agent-anvil-cobrowse)](https://github.com/amadou-6e/agent-anvil-cobrowse/commits/main/)
+[![Tests verified December 9, 2026](https://img.shields.io/badge/tests-336%20passed%20%7C%202026--12--09-brightgreen)](docs/validation.md)
 
-CoBrowse helps a developer and an agent work with the same integrated VS Code
-browser. The goal is that the agent can inspect and interact with the page the
-developer sees, without asking the developer to describe the screen.
+## See it in action
 
-**Current development implementation:** choose an integrated-browser tab and grant
-View (green), View & Interact (violet), or View & Interact & Session Data (red).
-Multiple tabs can be shared independently in one window; each requires its own grant.
-Shared background tabs support fresh screenshots without bringing them into view.
-Agents can [recover a failed existing browser](docs/agent-connection.md#recover-a-failed-existing-tab-309)
-with a policy-authorized tab reload before retrying automatic attachment; a failed
-load does not require another sharing approval.
-Click CoBrowse in the status bar, its browser toolbar icon, or the injected toolbar permission indicator to
-choose permissions or End. End removes the border and mode color.
-For optional server-address selection and a dedicated terminal, use
-**CoBrowse: Connect to server** in the Command Palette; run it again to select
-another server. Generated-page real-browser checks pass; native
-prompt/owner validation and startup performance remain outstanding. Automatic
-discovery is available through MCP and an optional loopback REST service; the guided
-installer and final owner acceptance are not implemented.
+1. Open a tab in VS Code’s integrated browser and choose **CoBrowse** to connect it to a session.
+2. Choose **View** for read-only access or **View & Interact** to let your agent act on the page. Only choose **Session Data** when you explicitly want to share cookies and site storage.
+3. Use **Feedback** to point the agent at an element or area, or choose **End access** to revoke sharing.
+
+![A generated page shared in View mode, with the green permission frame and CoBrowse toolbar](docs/screenshots/shared-tab.png)
+
+The toolbar stays pinned as the page scrolls. Its controls open the sidebar, change permissions, or mark feedback. These screenshots come from a native VS Code test using a generated page.
+
+![CoBrowse controls stay visible above the website’s sticky header while scrolling](docs/screenshots/sticky-header.png)
 
 ## Start here
 
@@ -59,17 +55,14 @@ Click **Feedback** in the injected CoBrowse toolbar, select an element and enter
 The agent can read notes through the existing connection. See
 [capture and read feedback](docs/feedback.md) for context, retention and controls.
 
-## Naming and compatibility
+## Repository layout
 
-The source directory is now `tools/ui-design/cobrowse`, and newly loaded commands
-use the **CoBrowse:** prefix. The extension package ID
-`anvil-local.browser-state-probe`, command IDs, MCP tool/server IDs and Docker image
-name remain unchanged to preserve the existing profile, saved keys and connections.
-These are compatibility identifiers, not the product name.
+- `src/` contains the extension entry point and runtime modules.
+- `mcp/` contains the MCP server and local client.
+- `media/` contains extension icons and assets.
+- `tests/` contains the automated tests.
 
-An already-running development host can still show the old display name and retain
-the old source launch path. At its next normal relaunch, use the new source path
-and the same user-data directory. Do not delete the profile to apply the rename.
+Open the repository root as the extension development path. VS Code loads `src/extension.js` through the root `package.json`, and existing installations retain the extension ID `anvil-local.browser-state-probe`.
 
 ## Separate session-transfer experiment
 

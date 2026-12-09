@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { hashnodeLoginState, probeHashnodeLogin, watchHashnodeLogin } = require('../hashnode-login');
+const { hashnodeLoginState, probeHashnodeLogin, watchHashnodeLogin } = require('../src/hashnode-login');
 
 /** Render minimal generated DOM signals; no account names, storage or cookies. */
 function detected(origin, pathname, headings, links = ['All drafts']) {

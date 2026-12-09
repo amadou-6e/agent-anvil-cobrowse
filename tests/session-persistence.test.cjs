@@ -1,10 +1,10 @@
 /** Real local encrypted storage: restart, shared policy, durable evidence and clear barriers. */
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
-const {SessionStore,openSessionStore}=require('../session-store');
-const {WorkspaceState}=require('../workspace-state');
-const {createAgentOpening}=require('../agent-opening');
-const {createSessionPersistence}=require('../session-persistence');
+const {SessionStore,openSessionStore}=require('../src/session-store');
+const {WorkspaceState}=require('../src/workspace-state');
+const {createAgentOpening}=require('../src/agent-opening');
+const {createSessionPersistence}=require('../src/session-persistence');
 const root=()=>fs.mkdtempSync(path.join(os.tmpdir(),'cobrowse-durable-'));
 const disposable={dispose(){}};
 
@@ -98,7 +98,7 @@ test('grant replacement keeps distinct capture IDs, and narrow deletion removes 
 
 test('independent processes preserve simultaneous session creations and atomic catalog recovery',async()=>{
  const directory=root(),key=crypto.randomBytes(32);try{
-  const {spawn}=require('node:child_process'),modulePath=require.resolve('../session-store');
+  const {spawn}=require('node:child_process'),modulePath=require.resolve('../src/session-store');
   const program=`const {SessionStore}=require(process.argv[1]);const {randomUUID}=require('node:crypto');const store=new SessionStore(process.argv[2],Buffer.from(process.argv[3],'hex'));(async()=>{for(let n=0;n<10;n++){let done=false;for(let retry=0;retry<200;retry++){try{store.create({id:randomUUID(),name:process.argv[4]+'-'+n,created:new Date().toISOString()});done=true;break;}catch(e){if(e.code!=='ELOCKED')throw e;await new Promise(r=>setTimeout(r,5));}}if(!done)throw Error('lock_busy');}})().catch(e=>{console.error(e.message);process.exitCode=1;});`;
   const run=label=>new Promise((resolve,reject)=>{const worker=spawn(process.execPath,['-e',program,modulePath,directory,key.toString('hex'),label],{stdio:['ignore','ignore','pipe']});let errors='';worker.stderr.on('data',s=>errors+=s);worker.on('error',reject);worker.on('exit',code=>code===0?resolve():reject(Error(errors)));});
   await Promise.all([run('Window-A'),run('Window-B')]);

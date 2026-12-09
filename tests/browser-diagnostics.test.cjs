@@ -1,6 +1,6 @@
 /** Bounded passive metadata, observed action outcomes and privacy by projection. */
 const {test}=require('node:test');const assert=require('node:assert/strict');
-const {createBrowserDiagnostics,loadMetadata}=require('../browser-diagnostics');
+const {createBrowserDiagnostics,loadMetadata}=require('../src/browser-diagnostics');
 const {loadTab}=require('./fixtures/load-tab.cjs');
 function fixture() {
  let now=0,nextTimer=0;const timers=new Map(),current=[],diag=createBrowserDiagnostics({tabs:()=>current,clock:()=>now,

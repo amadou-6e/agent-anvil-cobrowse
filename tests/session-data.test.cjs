@@ -9,7 +9,7 @@ function fixture(ambiguous = false) {
   const calls = [];
   const module = { exports: {} };
   const tab = { url: 'https://example.org/account', startCDPSession: async () => ({ close: async () => {} }) };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../state.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/state.js'), 'utf8'), {
     module, Buffer, URL, require() { return { protocol: () => ({ dispose() {}, async send(method) {
       calls.push(method);
       if (method === 'Target.getTargets') return { targetInfos: Array(ambiguous ? 2 : 1).fill({ type: 'page', url: tab.url, targetId: 'owned' }) };

@@ -1,7 +1,7 @@
 /** Retention, cancellation and failure checks for ephemeral click evidence. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { ClickHistory } = require('../follow');
+const { ClickHistory } = require('../src/follow');
 
 test('opt in, capture, incremental reads, pause and deletion', async () => {
   const history = new ClickHistory(async () => ({ data: 'png', mimeType: 'image/png' }));
@@ -36,7 +36,7 @@ test('rapid clicks, eviction and capture failures remain explicit', async () => 
 
 test('trusted toolbar clicks do not become website events, while site clicks still do', () => {
   const vm = require('node:vm');
-  const { followClicks } = require('../follow');
+  const { followClicks } = require('../src/follow');
   const events = []; let listener;
   class Element {
     constructor(id = '') { this.id = id; this.tagName = 'BUTTON'; this.textContent = 'Website'; }

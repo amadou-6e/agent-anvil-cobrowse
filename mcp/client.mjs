@@ -1,7 +1,7 @@
 /** Shared native client for MCP and the loopback REST adapter. */
 import fs from 'node:fs';
 import net from 'node:net';
-import discovery from '../discovery.js';
+import discovery from '../src/discovery.js';
 import { parseArguments } from './models.mjs';
 
 /** Send one bounded authenticated request; never expose pipe credentials in results. */

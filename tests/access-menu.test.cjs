@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createSharingUI } = require('../sharing-ui');
+const { createSharingUI } = require('../src/sharing-ui');
 
 test('checked menu labels decode to real checkmarks without mojibake', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8'));

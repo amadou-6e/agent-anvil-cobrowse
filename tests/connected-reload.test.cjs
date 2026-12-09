@@ -1,7 +1,7 @@
 /** Connected recovery uses a live grant, never a future-tab access policy. */
 const test=require('node:test'),assert=require('node:assert/strict');
-const {WorkspaceState}=require('../workspace-state');
-const {createAgentOpening}=require('../agent-opening');
+const {WorkspaceState}=require('../src/workspace-state');
+const {createAgentOpening}=require('../src/agent-opening');
 const {loadTab}=require('./fixtures/load-tab.cjs');
 
 function fixture(mode='interact',options={}){

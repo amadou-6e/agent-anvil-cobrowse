@@ -1,10 +1,10 @@
 /** Requests remain proposals until owner approval; generated tabs have no accounts. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createBrowserRequests } = require('../browser-requests');
-const { WorkspaceState, localPort, tabLabel } = require('../workspace-state');
+const { createBrowserRequests } = require('../src/browser-requests');
+const { WorkspaceState, localPort, tabLabel } = require('../src/workspace-state');
 const { loadTab } = require('./fixtures/load-tab.cjs');
-const { renderSessions } = require('../sessions-view');
+const { renderSessions } = require('../src/sessions-view');
 
 test('owner chooser does not hold the opening queue and approved work rechecks reuse inside it',async()=>{
  const state=new WorkspaceState(),session=state.create('Owner'),tabs=[],calls=[];

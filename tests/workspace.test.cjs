@@ -1,8 +1,8 @@
 /** Session metadata and webview boundaries are independent of account/browser state. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { WorkspaceState, site } = require('../workspace-state');
-const { facts, shell } = require('../workspace-ui');
+const { WorkspaceState, site } = require('../src/workspace-state');
+const { facts, shell } = require('../src/workspace-ui');
 
 test('sessions distinguish same-URL tabs and never restore participation to a reopened tab', () => {
   const state = new WorkspaceState(), a = { title: 'Same', url: 'https://example.org/private?secret=1#token' }, b = { ...a };

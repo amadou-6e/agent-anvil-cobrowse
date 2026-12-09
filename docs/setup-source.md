@@ -10,10 +10,12 @@ versions have not been verified. Install prerequisites from
 [VS Code](https://code.visualstudio.com/download) and
 [Node.js](https://nodejs.org/en/download).
 
-From the Agent Anvil repository root in PowerShell:
+From the cloned CoBrowse repository root in PowerShell:
 
 ```powershell
-$extensionPath = (Resolve-Path 'tools/ui-design/cobrowse').Path
+$extensionPath = (Resolve-Path '.').Path
+npm ci
+npm ci --prefix mcp
 $trialPath = Join-Path ([System.IO.Path]::GetTempPath()) ('cobrowse-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path "$trialPath/workspace", "$trialPath/extensions" | Out-Null
 code --new-window --user-data-dir "$trialPath/profile" --extensions-dir "$trialPath/extensions" --extensionDevelopmentPath "$extensionPath" --enable-proposed-api=anvil-local.browser-state-probe "$trialPath/workspace"

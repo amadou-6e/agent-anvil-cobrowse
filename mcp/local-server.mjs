@@ -3,7 +3,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { createClient } from './client.mjs';
-import errors from '../errors.js';
+import errors from '../src/errors.js';
 import { z } from 'zod';
 import { operations, parseArguments } from './models.mjs';
 

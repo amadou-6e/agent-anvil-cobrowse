@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { selectFeedback } = require('../feedback');
+const { selectFeedback } = require('../src/feedback');
 
 /** Minimal viewport fixture exposing trusted-event handlers and explicit timer completion. */
 function fixture() {

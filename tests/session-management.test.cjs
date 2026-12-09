@@ -1,6 +1,6 @@
 /** Session identity, exact live addresses, and profile-wide reservation regressions. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
-const {WorkspaceState}=require('../workspace-state'),{SessionStore}=require('../session-store');
+const {WorkspaceState}=require('../src/workspace-state'),{SessionStore}=require('../src/session-store');
 
 test('same-port reuse prefers an existing exact address before a different page on the server',()=>{
  const state=new WorkspaceState();try{
@@ -52,7 +52,7 @@ test('independent window processes cannot claim the same session address concurr
  const {spawn}=require('node:child_process'),directory=fs.mkdtempSync(path.join(os.tmpdir(),'cobrowse-claim-race-')),key=crypto.randomBytes(32);
  try{const store=new SessionStore(directory,key),state=new WorkspaceState(store),session=state.create('Concurrent'),hash=crypto.createHash('sha256').update('https://example.com/').digest('hex');
  const program=`const {SessionStore}=require(process.argv[1]),{randomUUID}=require('node:crypto');const store=new SessionStore(process.argv[2],Buffer.from(process.argv[3],'hex'));(async()=>{for(let n=0;n<100;n++){try{store.claimBrowser(process.argv[4],process.argv[5],randomUUID(),randomUUID());console.log('claimed');await new Promise(r=>setTimeout(r,700));return;}catch(e){if(e.message==='duplicate_session_address'){console.log('duplicate');return;}if(e.code!=='ELOCKED')throw e;await new Promise(r=>setTimeout(r,10));}}throw Error('lock_busy');})().catch(e=>{console.error(e.message);process.exitCode=1;});`;
- const run=()=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,['-e',program,require.resolve('../session-store'),directory,key.toString('hex'),session.id,hash]);let out='',err='';child.stdout.on('data',s=>out+=s);child.stderr.on('data',s=>err+=s);child.on('error',reject);child.on('exit',code=>code===0?resolve(out.trim()):reject(Error(err)));});
+ const run=()=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,['-e',program,require.resolve('../src/session-store'),directory,key.toString('hex'),session.id,hash]);let out='',err='';child.stdout.on('data',s=>out+=s);child.stderr.on('data',s=>err+=s);child.on('error',reject);child.on('exit',code=>code===0?resolve(out.trim()):reject(Error(err)));});
  assert.deepEqual((await Promise.all([run(),run()])).sort(),['claimed','duplicate']);state.reserve(session,'https://example.com/').release();state.dispose();
  }finally{fs.rmSync(directory,{recursive:true,force:true});}
 });

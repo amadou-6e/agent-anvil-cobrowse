@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
-const {WorkspaceState}=require('../workspace-state'),{SessionStore}=require('../session-store');
+const {WorkspaceState}=require('../src/workspace-state'),{SessionStore}=require('../src/session-store');
 test('session names are unique on creation and rename, ignoring case and surrounding spaces',()=>{
  const state=new WorkspaceState(),a=state.create('Development'),b=state.create('Testing');
  assert.throws(()=>state.create(' development '),/duplicate_session_name/);

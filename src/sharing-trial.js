@@ -343,7 +343,7 @@ async function runSharingTrial(context, sharing) {
     await sharing.shareSynthetic(tab, 'interact');
     report.status = 'mechanism_verified_not_owner_accepted';
     report.phase = 'complete';
-    report.sourceHashes = Object.fromEntries(['extension.js', 'hashnode-login.js', 'permissions.js', 'state.js', 'service.js', 'observation.js', 'browser.js', 'follow.js', 'errors.js', 'page.js', 'sharing-ui.js', 'sharing-trial.js', 'discovery.js', 'mcp/server.mjs', 'mcp/client.mjs', 'mcp/models.mjs', 'mcp/local-server.mjs'].map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, file))).digest('hex')]));
+    report.sourceHashes = Object.fromEntries(['extension.js', 'hashnode-login.js', 'permissions.js', 'state.js', 'service.js', 'observation.js', 'browser.js', 'follow.js', 'errors.js', 'page.js', 'sharing-ui.js', 'sharing-trial.js', 'discovery.js', 'mcp/server.mjs', 'mcp/client.mjs', 'mcp/models.mjs', 'mcp/local-server.mjs'].map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(context.extensionPath, file.startsWith('mcp/') ? file : 'src/' + file))).digest('hex')]));
     vscode.window.showInformationMessage('CoBrowse sharing checks passed. Inspect the permission-colored frame and choose End to stop sharing. Owner acceptance is still required.');
   } catch (error) {
     report.status = 'failed';
