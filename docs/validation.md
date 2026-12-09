@@ -1,5 +1,15 @@
 # Validation record
 
+## Standalone source layout check (2026-12-09)
+
+The CoBrowse source layout change passed **336 tests** with zero failures and
+zero skips on Node 24.22.2. Run `node --test tests/*.test.cjs tests/*.test.mjs`
+from the repository root after installing both locked dependency sets. The VSIX
+included the relocated extension entry point and MCP dependencies, and activated
+in an isolated VS Code 1.147.0 profile. See [the source layout PR](https://github.com/amadou-6e/agent-anvil-cobrowse/pull/2)
+for the tested revision and package checks.
+
+
 ## Stale inspector and intermittent lag investigation (#311)
 
 The owner confirmed that the empty inspector and the attached port17884 tab were

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const { startTestClient } = require('./mcp/test-client.cjs');
+const { startTestClient } = require('../mcp/test-client.cjs');
 const { protocol } = require('./cdp');
 
 /** Inspect or navigate only the self-test's owned tab, outside the public tool surface. */
