@@ -18,11 +18,12 @@ CoBrowse lets you and an agent work in the same integrated VS Code browser. Open
 2. Choose **View** for read-only access or **View & Interact** to let your agent act on the page. Only choose **Session Data** when you explicitly want to share cookies and site storage.
 3. Use **Feedback** to point the agent at an element or area, or choose **End access** to revoke sharing.
 
-![A generated page shared in View mode, with the green permission frame and CoBrowse toolbar](docs/screenshots/shared-tab.png)
+[![CoBrowse walkthrough preview showing an agent marking a release preview ready](docs/demo/walkthrough-preview.png)](docs/demo/cobrowse-walkthrough.mp4)
 
-The toolbar stays pinned as the page scrolls. Its controls open the sidebar, change permissions, or mark feedback. These screenshots come from a native VS Code test using a generated page.
-
-![CoBrowse controls stay visible above the website’s sticky header while scrolling](docs/screenshots/sticky-header.png)
+[Watch the 16-second walkthrough](docs/demo/cobrowse-walkthrough.mp4). It shows
+View access, a switch to View & Interact, an MCP click that updates the page,
+the pinned toolbar during scrolling, and End access. Recorded in VS Code on
+a generated page with on-screen captions.
 
 ## Start here
 
