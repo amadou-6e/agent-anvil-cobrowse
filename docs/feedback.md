@@ -9,12 +9,14 @@ cancels after 30 seconds. A saved notification confirms publication. The persist
 page toolbar reserves space above website content. Incompatible layouts hide it;
 the native command remains available.
 
-On Windows, you can dictate into the feedback prompt after selecting an element
+In a local VS Code desktop window on Windows, you can dictate into the feedback prompt after selecting an element
 or area. With the note field focused, press **Win+H** and wait for the Windows
 dictation toolbar to indicate it is listening. Speak, then use its microphone
 button to stop. Review or edit the resulting text and press **Enter** to save.
-Stop dictation before pressing **Escape** to discard the note. If dictation is
-unavailable, type into the same field.
+Stop dictation before canceling, navigating, or switching focus. Windows can
+send dictated text to another field, including the shared page, if it is still
+listening when focus changes. The selector's 30-second timeout ends once you
+make a selection. If dictation is unavailable, type into the same field.
 
 Windows Voice Typing requires a microphone and internet access. Microsoft
 processes the audio using its online speech recognition service. CoBrowse
