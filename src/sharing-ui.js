@@ -27,7 +27,8 @@ function promptForFeedback(vscode, selection, platform = process.platform) {
     win32: 'Press Win+H for Microsoft online dictation. Stop with the Windows microphone button before leaving the field.',
     darwin: 'Press the microphone key or your macOS Dictation shortcut. Press it again to stop before leaving the field.',
   }[platform];
-  if (!instructions || !vscode.env || vscode.env.uiKind !== vscode.UIKind.Desktop || vscode.env.remoteName) {
+  const inline = vscode.QuickInputButtonLocation?.Inline;
+  if (!instructions || inline === undefined || !vscode.env || vscode.env.uiKind !== vscode.UIKind.Desktop || vscode.env.remoteName) {
     return vscode.window.showInputBox({ ...options, validateInput });
   }
 
@@ -35,7 +36,7 @@ function promptForFeedback(vscode, selection, platform = process.platform) {
   Object.assign(input, options);
   const microphone = {
     iconPath: new vscode.ThemeIcon('mic'),
-    location: vscode.QuickInputButtonLocation.Inline,
+    location: inline,
     tooltip: 'Show dictation instructions',
   };
   input.buttons = [microphone];
@@ -43,7 +44,7 @@ function promptForFeedback(vscode, selection, platform = process.platform) {
     let note;
     const listeners = [
       input.onDidTriggerButton(button => {
-        if (button === microphone) input.prompt = instructions + ' Review the text and press Enter to save.';
+        if (button === microphone) input.prompt = prompt + ' ' + instructions + ' Review the text and press Enter to save.';
       }),
       input.onDidChangeValue(value => { input.validationMessage = validateInput(value); }),
       input.onDidAccept(() => {

@@ -35,6 +35,7 @@ test('local desktop dictation help preserves a draft and saves only valid input 
     handlers.changeValue(input.value);
     handlers.triggerButton(input.buttons[0]);
     assert.match(input.prompt, expected);
+    assert.match(input.prompt, /40 × 20 CSS px\)\. Shared with connected agents\./);
     assert.equal(input.value, 'Move this button');
     if (save) handlers.accept();
     else input.hide();
@@ -44,12 +45,18 @@ test('local desktop dictation help preserves a draft and saves only valid input 
   }
 });
 
-test('remote, web and Linux feedback use the typed prompt', async () => {
-  for (const [platform, env] of [['win32', { uiKind: 1, remoteName: 'ssh-remote' }], ['darwin', { uiKind: 2 }], ['linux', { uiKind: 1 }]]) {
+test('unsupported platforms and hosts without inline buttons use the typed prompt', async () => {
+  for (const [platform, env, inline] of [
+    ['win32', { uiKind: 1, remoteName: 'ssh-remote' }, 2],
+    ['darwin', { uiKind: 2 }, 2],
+    ['linux', { uiKind: 1 }, 2],
+    ['darwin', { uiKind: 1 }, undefined],
+  ]) {
     const vscode = {
       env, UIKind: { Desktop: 1 },
+      QuickInputButtonLocation: inline === undefined ? undefined : { Inline: inline },
       window: { showInputBox: async options => {
-        assert.match(options.prompt, /button/);
+        assert.equal(options.prompt, 'Describe the problem with button “Save”. Shared with connected agents.');
         assert.equal(options.validateInput('x'.repeat(4001)), 'Use at most 4000 characters.');
         return 'Typed feedback';
       } },

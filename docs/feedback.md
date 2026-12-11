@@ -22,10 +22,9 @@ start dictation using the operating system controls.
   [Apple Dictation guide](https://support.apple.com/guide/mac-help/mh40584/mac)
 
 Review or edit the resulting text and press **Enter** to save.
-Stop dictation before canceling, navigating, or switching focus. Windows can
-send dictated text to another field, including the shared page, if it is still
-listening when focus changes. Stop the operating system's dictation before
-switching focus. The selector's 30-second timeout ends once you
+Stop dictation before canceling, navigating, or switching focus. If the
+operating system is still listening, text may go to another field, including
+the shared page. The selector's 30-second timeout ends once you
 make a selection. If dictation is unavailable, type into the same field.
 
 Windows Voice Typing requires a microphone and internet access. Microsoft
