@@ -24,6 +24,7 @@ Document where the chosen mechanism processes audio, including any network depen
 - Check microphone denial or unavailable dictation, cancellation, tab navigation, and End access during entry. Verify typing remains available where the original feedback flow allows it.
 - Inspect the selected mechanism's audio processing and verify that CoBrowse stores or returns only the confirmed text and existing feedback metadata.
 
-Status: PR #50 adds Windows Voice Typing guidance to the native feedback prompt.
-Windows supplies the listening indicator and microphone controls. Live microphone
-verification in VS Code is pending.
+Status: PR #50 adds a microphone help button beside the native feedback field
+on local Windows and macOS desktop windows. The operating system supplies
+dictation and the listening indicator. Live microphone verification is pending
+on both platforms.

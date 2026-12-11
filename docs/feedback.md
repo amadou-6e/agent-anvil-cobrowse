@@ -9,13 +9,23 @@ cancels after 30 seconds. A saved notification confirms publication. The persist
 page toolbar reserves space above website content. Incompatible layouts hide it;
 the native command remains available.
 
-In a local VS Code desktop window on Windows, you can dictate into the feedback prompt after selecting an element
-or area. With the note field focused, press **Win+H** and wait for the Windows
-dictation toolbar to indicate it is listening. Speak, then use its microphone
-button to stop. Review or edit the resulting text and press **Enter** to save.
+In a local VS Code desktop window on Windows or macOS, click the microphone icon
+beside the feedback field to see dictation instructions. Focus the field and
+start dictation using the operating system controls.
+
+- **Windows:** Press **Win+H**, wait for the listening indicator, and speak. Use
+  the Windows dictation toolbar's microphone button to stop.
+- **macOS:** Enable **Dictation** in **System Settings → Keyboard**. Press the
+  microphone key or your configured Dictation shortcut, wait for the listening
+  indicator, and speak. Press the key or shortcut again to stop. Keyboard
+  settings indicate whether dictation is processed on-device.
+  [Apple Dictation guide](https://support.apple.com/guide/mac-help/mh40584/mac)
+
+Review or edit the resulting text and press **Enter** to save.
 Stop dictation before canceling, navigating, or switching focus. Windows can
 send dictated text to another field, including the shared page, if it is still
-listening when focus changes. The selector's 30-second timeout ends once you
+listening when focus changes. Stop the operating system's dictation before
+switching focus. The selector's 30-second timeout ends once you
 make a selection. If dictation is unavailable, type into the same field.
 
 Windows Voice Typing requires a microphone and internet access. Microsoft
