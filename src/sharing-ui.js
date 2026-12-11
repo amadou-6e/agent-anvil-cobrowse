@@ -352,7 +352,10 @@ function createSharingUI(vscode, context, startGrant = startObservation) {
         const saved = await current.markFeedback(selection => vscode.window.showInputBox({
           title: 'CoBrowse feedback', prompt: (selection.kind === 'area'
             ? 'Describe the problem in the selected area (' + Math.round(selection.rect.width) + ' × ' + Math.round(selection.rect.height) + ' CSS px).'
-            : 'Describe the problem with ' + selection.element.tag + ' “' + selection.element.label + '”.') + ' Shared with connected agents.',
+            : 'Describe the problem with ' + selection.element.tag + ' “' + selection.element.label + '”.') + ' Shared with connected agents.'
+            + (process.platform === 'win32'
+              ? ' Press Win+H to dictate using Microsoft online speech recognition. Stop with the Windows microphone button, then review and press Enter to save.'
+              : ''),
           placeHolder: 'What should happen here?', ignoreFocusOut: true,
           validateInput: value => !value.trim() ? 'Enter a feedback note.' : value.length > 4000 ? 'Use at most 4000 characters.' : undefined,
         }));

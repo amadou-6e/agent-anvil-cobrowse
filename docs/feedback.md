@@ -9,6 +9,18 @@ cancels after 30 seconds. A saved notification confirms publication. The persist
 page toolbar reserves space above website content. Incompatible layouts hide it;
 the native command remains available.
 
+On Windows, you can dictate into the feedback prompt after selecting an element
+or area. With the note field focused, press **Win+H** and wait for the Windows
+dictation toolbar to indicate it is listening. Speak, then use its microphone
+button to stop. Review or edit the resulting text and press **Enter** to save.
+Stop dictation before pressing **Escape** to discard the note. If dictation is
+unavailable, type into the same field.
+
+Windows Voice Typing requires a microphone and internet access. Microsoft
+processes the audio using its online speech recognition service. CoBrowse
+receives the resulting text as ordinary input and retains it only when you save.
+See [Microsoft's Voice Typing instructions](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc).
+
 The connected agent calls `browser_trial_feedback` with `after: 0` for retained
 notes, then uses the last `latestSequence` for subsequent reads. The optional REST
 adapter exposes the same operation at
