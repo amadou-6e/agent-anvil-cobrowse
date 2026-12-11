@@ -9,6 +9,29 @@ cancels after 30 seconds. A saved notification confirms publication. The persist
 page toolbar reserves space above website content. Incompatible layouts hide it;
 the native command remains available.
 
+In a local VS Code desktop window on Windows or macOS, click the microphone icon
+beside the feedback field to see dictation instructions. Focus the field and
+start dictation using the operating system controls.
+
+- **Windows:** Press **Win+H**, wait for the listening indicator, and speak. Use
+  the Windows dictation toolbar's microphone button to stop.
+- **macOS:** Enable **Dictation** in **System Settings → Keyboard**. Press the
+  microphone key or your configured Dictation shortcut, wait for the listening
+  indicator, and speak. Press the key or shortcut again to stop. Keyboard
+  settings indicate whether dictation is processed on-device.
+  [Apple Dictation guide](https://support.apple.com/guide/mac-help/mh40584/mac)
+
+Review or edit the resulting text and press **Enter** to save.
+Stop dictation before canceling, navigating, or switching focus. If the
+operating system is still listening, text may go to another field, including
+the shared page. The selector's 30-second timeout ends once you
+make a selection. If dictation is unavailable, type into the same field.
+
+Windows Voice Typing requires a microphone and internet access. Microsoft
+processes the audio using its online speech recognition service. CoBrowse
+receives the resulting text as ordinary input and retains it only when you save.
+See [Microsoft's Voice Typing instructions](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc).
+
 The connected agent calls `browser_trial_feedback` with `after: 0` for retained
 notes, then uses the last `latestSequence` for subsequent reads. The optional REST
 adapter exposes the same operation at

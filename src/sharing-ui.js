@@ -17,6 +17,52 @@ async function chooseAccess(vscode, tab, currentMode, inheritChildren = false) {
 }
 
 /** Route editor controls to independent tab grants and their lifecycle events. */
+function promptForFeedback(vscode, selection, platform = process.platform) {
+  const prompt = (selection.kind === 'area'
+    ? 'Describe the problem in the selected area (' + Math.round(selection.rect.width) + ' × ' + Math.round(selection.rect.height) + ' CSS px).'
+    : 'Describe the problem with ' + selection.element.tag + ' “' + selection.element.label + '”.') + ' Shared with connected agents.';
+  const validateInput = value => !value.trim() ? 'Enter a feedback note.' : value.length > 4000 ? 'Use at most 4000 characters.' : undefined;
+  const options = { title: 'CoBrowse feedback', prompt, placeHolder: 'What should happen here?', ignoreFocusOut: true };
+  const instructions = {
+    win32: 'Press Win+H for Microsoft online dictation. Stop with the Windows microphone button before leaving the field.',
+    darwin: 'Press the microphone key or your macOS Dictation shortcut. Press it again to stop before leaving the field.',
+  }[platform];
+  const inline = vscode.QuickInputButtonLocation?.Inline;
+  if (!instructions || inline === undefined || !vscode.env || vscode.env.uiKind !== vscode.UIKind.Desktop || vscode.env.remoteName) {
+    return vscode.window.showInputBox({ ...options, validateInput });
+  }
+
+  const input = vscode.window.createInputBox();
+  Object.assign(input, options);
+  const microphone = {
+    iconPath: new vscode.ThemeIcon('mic'),
+    location: inline,
+    tooltip: 'Show dictation instructions',
+  };
+  input.buttons = [microphone];
+  return new Promise(resolve => {
+    let note;
+    const listeners = [
+      input.onDidTriggerButton(button => {
+        if (button === microphone) input.prompt = prompt + ' ' + instructions + ' Review the text and press Enter to save.';
+      }),
+      input.onDidChangeValue(value => { input.validationMessage = validateInput(value); }),
+      input.onDidAccept(() => {
+        input.validationMessage = validateInput(input.value);
+        if (input.validationMessage) return;
+        note = input.value;
+        input.hide();
+      }),
+      input.onDidHide(() => {
+        for (const listener of listeners) listener.dispose();
+        input.dispose();
+        resolve(note);
+      }),
+    ];
+    input.show();
+  });
+}
+
 function createSharingUI(vscode, context, startGrant = startObservation) {
   const lifecycle = [];
   /** Retain only lifecycle codes, never page content, URLs or connection tokens. */
@@ -349,13 +395,7 @@ function createSharingUI(vscode, context, startGrant = startObservation) {
         vscode.window.showInformationMessage('Share the active browser tab before adding feedback.'); return;
       }
       try {
-        const saved = await current.markFeedback(selection => vscode.window.showInputBox({
-          title: 'CoBrowse feedback', prompt: (selection.kind === 'area'
-            ? 'Describe the problem in the selected area (' + Math.round(selection.rect.width) + ' × ' + Math.round(selection.rect.height) + ' CSS px).'
-            : 'Describe the problem with ' + selection.element.tag + ' “' + selection.element.label + '”.') + ' Shared with connected agents.',
-          placeHolder: 'What should happen here?', ignoreFocusOut: true,
-          validateInput: value => !value.trim() ? 'Enter a feedback note.' : value.length > 4000 ? 'Use at most 4000 characters.' : undefined,
-        }));
+        const saved = await current.markFeedback(selection => promptForFeedback(vscode, selection));
         if (saved && current === grants.get(tab)?.grant) vscode.window.showInformationMessage('CoBrowse feedback saved. The agent can read it now.');
       } catch (error) { vscode.window.showWarningMessage(error.message === 'feedback_page_changed'
         ? 'Page changed; feedback was not saved. Select the element again on the current page.'
@@ -400,4 +440,4 @@ function createSharingUI(vscode, context, startGrant = startObservation) {
   return api;
 }
 
-module.exports = { chooseAccess, createSharingUI };
+module.exports = { chooseAccess, createSharingUI, promptForFeedback };
